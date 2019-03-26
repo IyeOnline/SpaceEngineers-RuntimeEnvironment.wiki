@@ -1,5 +1,8 @@
 The environment allows for features to be accessed directly rather than by command.
 
+Usually you would never want to use any of the functions not marked `const`. While they should be safe (they are what the environment uses internally as well), 
+there shouldnt be any reason to use them.
+
 ### Setting activity
 ```c#
 RuntimeEnvironment.SetActive(string name = "", int state = -1)
@@ -19,13 +22,13 @@ Allows you to set the interval of a job via its `name` or of all jobs, if its em
 
 ### Getting an activity marker
 ```c#
-RuntimeEnvironment.TickSymbol()
+RuntimeEnvironment.TickSymbol() const
 ```
 This returns a string that will be different every program execution. Exceptions are single ticks faster than the lowest job interval.
 
 ### Getting the enviroments stats
 ```c#
-RuntimeEnvironment.StatsString()
+RuntimeEnvironment.StatsString() const
 ```
 This returns a string containing details about the environment. Here is an example
 ```
