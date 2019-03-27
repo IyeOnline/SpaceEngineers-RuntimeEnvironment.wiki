@@ -70,10 +70,11 @@ The arguments of the `Job.cotr` are as follows:
 | `_Action`                  |  **none** | the function to be called when your job is active. Needs to be "state machine compatible". See above for details. |
 | `_RequeueInterval`        | **none**     | after how many ticks function will get executed again. This gets rounded to multiples of 1,10 or 100. <br>Note this only gets checked after your job has finished all its states. Its impossible to have multiple instances of a job running |
 | `_active` | `true`  | is your job active from the start? |
+| `_lazy` | `true` | if this is true, your job will not switch the environment into a "fast tick" mode. This means the next state of your state machine will only be executed after The PB has reached its regular update frequency.
 | `_AllowToggle` | `true`      |is the user allowed to toggle your job off, using the "toggle" command?|
 | `_AllowFrequencyChange` | `true`    | is the user allowed to change the frequency of your job using the "frequency" command? <br> Note that if you set this and `_active` to false, your job can only be run manually via command|
 
-A few examples of rounding for intervals:
+###### A few examples of rounding for intervals:
 
 | Given | rounded to |
 |:-:|:-:|
@@ -84,6 +85,23 @@ A few examples of rounding for intervals:
 |110|100|
 |1234|1200|
 
+###### What `lazy` does
+
+This is best explained by examples:
+
+| Job Details | - | - | # Server ticks | - | Comment |
+|:-:|:-:|:-:|:-:|:-:|-|
+| `RequeueInterval` | `lazy`| #States | between states| from start to next start |  |
+| 20 | ture/false | 1 | - | 20 | A very simple job, nothing special here. Since there is only one state, `lazy` has no effect
+| 20 | true | 5 | 1 | 20 (+5) | Use this type of configuration for a job that has states depending on being close in time
+| 20 | false | 5 | *Interval*| 120 | Lazily executing a job spaces it out over *Interval* ticks. Assuming only one job exists this is equal to your `RequeueInterval`
+| 1 | true/false | *N* | 1 | 1+*N* | Since this job runs at the fastest tickrate, there is no effect of lazy. Note that it will still only get "restarted" after it is done.
+
+
+The numbers in brackets denote the fact that if there is no other job running at a higher frequency, the environment will reset its internal counter once finishing your state machine.
+As a result the effective requeue time will be higher by the number of states. Note this throws off other jobs with higher frequencies. There are no guarantees given for timings > 9 in general.
+
+*Interval* is the environments current update interval. This is the fastest requeue time among all active jobs.
 #### create a dictionary of your commands
 ```c#
 var commandDict = new Dictionary<string, RuntimeEnvironment.Command>()
