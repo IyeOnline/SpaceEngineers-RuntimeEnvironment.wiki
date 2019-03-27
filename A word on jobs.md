@@ -7,6 +7,12 @@ There currently is no way to "offset" jobs to only run after another. I plan to 
 
 This is important to note, because it potentially means that you can hit ticks where all your jobs are in their heaviest tick.
 
+# Execution order
+
+Jobs will be executed in the order they were added.
+Should you have a job that depends on the completion of another job, there is (currently) no way to ensure it runs after the first one has **completed**, 
+unless the first job has only one state, in which case execution order does the job for you.
+
 # Multistate jobs
 
 Since each job is a statemachine it may be spread out over multiple PB calls. This means that it might still be running when the environment tries to requeue it.
