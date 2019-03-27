@@ -33,8 +33,8 @@ RuntimeEnvironment.StatsString() const
 This returns a string containing details about the environment. Here is an example
 ```
 Environment: --|-------
-UpdateFrequency: Update10
-fast tick: 0
+UpdateFrequency: 10
+fast tick: 0 (3)
 a job every 20 serverticks
 since last call: .128s
 last runtime: .0001s
@@ -47,7 +47,8 @@ name      20  On +
 env       60  On +
 ```
 A the top is the `TickSymbol`, below that you see the `UpdateFrequency` the PB currently runs at.
-Virtual tick is the number of ticks the Environment ran at Frequency 1 to finish the states of a job
+If this has a `+ 1` after it the block also has `UpdateFrequency.Once` to do the fast ticks.
+Fast tick is the number of ticks the Environment ran at Frequency 1 to finish the states of a job. The number in brackets after is the the maximum number of fast ticks the environment did.
 
 The jobs table goes as follows:
 
