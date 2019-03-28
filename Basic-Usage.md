@@ -34,15 +34,18 @@ See [Malware's Guide](https://github.com/malware-dev/MDK-SE/wiki/Coroutines---Ru
 
 ### Define a command function
 ```c#
-public bool MyCommandFunction(string[] substrings)
+public bool MyCommandFunction(MyCommandLine commandline)
 {
-	Env.Echo("my arguments were:", substrings);
+	Env.Echo("there were", commandline.ArgumentCount, "arguments");
+	foreach (var x in commandline.Items)
+	{ Env.Echo(x); }
 	return true;
 }
 ```
-Your command has to be a `Func<string[],bool` so a function taking a string array and returning a truth value.
+Your command has to be a `Func<MyCommandLine,bool>` so a function taking a `MyCommandLine` object and returning a truth value.
 
-The Environment will hand your command function the arguments that ìt gets each tick, separated by spaces. 
+The Environment will hand your command function an object that contains the already parsed arguments and switches. 
+See the the [member list of MyCommandLine](https://github.com/malware-dev/MDK-SE/wiki/VRage.Game.ModAPI.Ingame.Utilities.MyCommandLine). The parsing will already have happened in the environment.
 Note that the first entry will be the command you registered yourself. See below for how to do that.
 
 The return value of your command determines if any further active jobs should be processed after your command is executed. ```true``` means that further jobs will be processed.
