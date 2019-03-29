@@ -157,9 +157,9 @@ Insofar they expect text input, it has to be lowercase.
 |Command|Arguments|Effect|
 |-|-|-|
 |toggle||Allows you to toggle the state of a job or the entire environment
-||[on\|off]|This will set the entire enviroments state. Empty means switching the state|
-||all [on\|off]|This will toggle the activity of all jobs, as far as allowed. Emtpy means switching the state|
-||*jobname* [on\|off]|This will toggle the activity of a given job, as far as allowed. Emtpy means switching the state|
+||[on\|off]|This will set the entire enviroments state. Emtpy optional argument means switching the state|
+||all [on\|off]|This will toggle the activity of all jobs, as far as allowed.Emtpy optional argument means switching the state|
+||*jobname* [on\|off]|This will toggle the activity of a given job, as far as allowed. Emtpy optional argument means switching the state|
 |frequency||Allow you to change the frequency of a job|
 ||[all] *Integer*|Sets the frequency of all jobs, as far as allowed. The "*all*" is optional|
 ||*jobname* *Integer*|Sets the frequency of a given job, as far as allowed|
