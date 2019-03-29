@@ -28,25 +28,29 @@ This returns a string that will be different every program execution. Exceptions
 
 ### Getting the enviroments stats
 ```c#
-RuntimeEnvironment.StatsString() const
+RuntimeEnvironment.StatsString(int which = -1) const
 ```
-This returns a string containing details about the environment. Here is an example
+This returns a string containing details about the environment. Here is an example.
 ```
-Environment: --|-------
-UpdateFrequency: 10
-fast tick: 0 (3)
+____ System ____
+UpdateFrequency:  10
+fast tick: 0 (0)
 a job every 20 serverticks
-since last call: .128s
+last call   : .16s
 last runtime: .0001s
-Jobs:
-----------------
+max  runtime: .0113s
+____ Jobs ____
 name     int Act ?
 target     1 Off -
-network   20 Off -
-name      20  On +
-env       60  On +
+network  100 Off -
+name      60 Off -
+env       20  On +
+
 ```
-A the top is the `TickSymbol`, below that you see the `UpdateFrequency` the PB currently runs at.
+It is made out of (currently two) sections that you can access seperately by using the `which` argument. 
+`-1` indicates all sections. They are 0 indexed
+
+You see the `UpdateFrequency` the PB currently runs at.
 If this has a `+ 1` after it the block also has `UpdateFrequency.Once` to do the fast ticks.
 Fast tick is the number of ticks the Environment ran at Frequency 1 to finish the states of a job. The number in brackets after is the the maximum number of fast ticks the environment did.
 
