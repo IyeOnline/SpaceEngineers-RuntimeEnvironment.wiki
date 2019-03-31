@@ -3,10 +3,33 @@ The environment allows for features to be accessed directly rather than by comma
 Usually you would never want to use any of the functions not marked `const`. While they should be safe (they are what the environment uses internally as well), 
 there shouldnt be any reason to use them.
 
+### Saving and Loading
+The SE Programmable Block allows you to save the state of your program. For more details, see [here](https://github.com/malware-dev/MDK-SE/wiki/The-Storage-String). The Runtime Environment does allow you to save parts of its state as well using this method:
+First, you need need to setup the saving. To do that , you need to define the `Save()` function.
+```c#
+void Save()
+{
+    Storage = Env.GetSaveString();
+}
+```
+Of course you can also save your own additional info in the `Storage` string. Just add it however you like. The environment does guard its data.
+
+To setup the loading, you need to add a single line to your `Program()` constructor:
+```c#
+Program()
+{
+    // Stuff
+    // Initialize the environment, as in the guide/example
+    Env.LoadFromString(Storage);
+    // other Stuff
+}
+```
+The environment does filter its information from the string. If you want to check if the load was successfull, check the return value of `bool LoadFromString(string)`.
+
 ### Setting activity
 ```c#
 RuntimeEnvironment.SetActive(string name = "", int state = -1)
-````
+```
 This allows you to set whether a job or the entire network is active.
 
 If `name` is empty, it will set the activity of the entire network.
