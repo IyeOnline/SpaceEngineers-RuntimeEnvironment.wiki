@@ -5,6 +5,9 @@ there shouldnt be any reason to use them.
 
 ### Saving and Loading
 The SE Programmable Block allows you to save the state of your program. For more details, see [here](https://github.com/malware-dev/MDK-SE/wiki/The-Storage-String). The Runtime Environment does allow you to save parts of its state as well using this method:
+Saving is completely optional, its just a QoL feature for your script users.
+If you dont use it, everytime the game is loaded, the state and frequencies of your jobs will be reset to the value you originally declared them with.
+
 First, you need need to setup the saving. To do that , you need to define the `Save()` function.
 ```c#
 void Save()
