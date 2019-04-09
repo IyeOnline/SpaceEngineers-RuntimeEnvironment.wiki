@@ -88,3 +88,43 @@ The jobs table goes as follows:
 |`int`|the interval the job runs at|
 |`Act`|state of the job|
 |`?`|**+** means it still has states left in its statemachine <br>**-** means it has none
+
+### Other helpers provided:
+The environment also provides other usefull functions:
+#### Writing to the terminal
+```c#
+RuntimeEnviroment.Echo( params object[] things) const
+```
+This function will write every argument you give it to the terminal info section of the running PB. It does also expand lists:
+```c#
+Env.Echo(1,"+",1.5,"=",new List<string>(){"1.5","+","1"});
+```
+prints
+```bash
+1 + 1.5 = 1.5 + 1
+```
+
+#### Writing to a screen
+```c#
+RuntimeEnviroment.WriteOut(IMyTextSurface surf = null, List<IMyTextSurface> l_surf = null, bool append = false, bool EchoOnFail = false, params object[] things ) const
+```
+This works similar to `Echo` it just writes to a text surface and/or a list of text surfaces. If those `EchoOnFail` is set, and no surfaces are provided it will `Echo()`
+
+
+#### Getting and transforming block lists
+```c#
+List<Treturn> RuntimeEnviroment.FetchAndConstruct<Tfind, Treturn>( Func<Tfind, Treturn> Constructor, Func<Tfind, bool> conditional = null) const
+				where Tfind : class, IMyTerminalBlock
+				where Treturn : class
+```
+
+This will find all blocks of type `Tfind` that match `conditional` and construct a list of `Treturn` using `Constructor` from those.
+
+```c#
+var aList = Env.FetchAndConstruct<IMyProgrammableBlock,IMyTextSurface>(
+    x => x.GetSurface(0),
+    x => x.CustomName == "Tom"
+);
+```
+
+The above example would create a `List<IMyTextSurface>` containing the main screens of all PBs called `Tom`.

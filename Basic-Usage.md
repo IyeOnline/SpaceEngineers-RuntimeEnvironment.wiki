@@ -130,12 +130,23 @@ It also may not be any of the default commands: *toggle*, *frequency* and *run*
 
 #### initialize your Environment
 ```c#
-Env = new RuntimeEnvironment(this, jobDict, commandDict, _EchoState : true);
+Env = new RuntimeEnvironment(
+				_ThisProgram: this,
+				_Jobs: jobDict,
+				_Commands: commandDict,
+				_EchoState : true,
+				_DisplayState: true
+			);
 ```
 Finally all your information is handed to the Constructor of your Environment and the object is initialized.
 
-`_EchoState`_ determines whether the programmable block will print out its statistics every  execution.
-
+| Argument        | Default           | Meaning  |
+| ------------- |:-------------:| -----|
+|`_ThisProgram`| **none**| Has to always be `this`. Gives the environemnt a reference to the running Program|
+|`_Jobs`| **none**| The dictionary of jobs you declared above.|
+|`_Commands`|`null`| OPTIONAL: The dictionary of commands you declared above. You dont need to decelare any commands|
+|`_EchoState` | `false` | determines whether the programmable block display its stats in the terminal every execution|
+|`_DisplayState` |`false` |determines whether the programmable block display its stats on its screen every execution|
 ### How to call the environment in the main function
 ```c#
 void Main(string args, UpdateType updateType)
