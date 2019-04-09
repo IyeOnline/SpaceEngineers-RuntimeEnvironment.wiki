@@ -62,19 +62,25 @@ ____ System ____
 UpdateFrequency:  10
 fast tick: 0 (0)
 a job every 20 serverticks
-last call   : .16s
-last runtime: .0001s
-max  runtime: .0113s
+time elapsed: .167s
+last runtime: .0000s
+max runtime : .0135s
 ____ Jobs ____
-name     int Act ?
-target     1 Off -
-network  100 Off -
-name      60 Off -
-env       20  On +
-
+name      freq Act
+--------------
+target      1    
+network  1000   -
+name       60    
+env        20   +
 ```
-It is made out of (currently two) sections that you can access seperately by using the `which` argument. 
-`-1` indicates all sections. They are 0 indexed
+The sections of this information are made out of multiple sections, accessible via the `which` parameter:
+
+|`which`|return|
+|-|-|
+|0| The System section|
+|1| The Jobs section|
+|-1|All sections in order|
+|-2|A compact view (System and jobs side by side)|
 
 You see the `UpdateFrequency` the PB currently runs at.
 If this has a `+ 1` after it the block also has `UpdateFrequency.Once` to do the fast ticks.
@@ -86,8 +92,7 @@ The jobs table goes as follows:
 |-|-|
 |`name`|the name of the job|
 |`int`|the interval the job runs at|
-|`Act`|state of the job|
-|`?`|**+** means it still has states left in its statemachine <br>**-** means it has none
+|`Act`|*empty* means it is inactive <br> **+** means it still has states left in its statemachine <br>**-** means it has none|
 
 ### Other helpers provided:
 The environment also provides other usefull functions:
@@ -106,7 +111,7 @@ prints
 
 #### Writing to a screen
 ```c#
-RuntimeEnviroment.WriteOut(IMyTextSurface surf = null, List<IMyTextSurface> l_surf = null, bool append = false, bool EchoOnFail = false, params object[] things ) const
+RuntimeEnviroment.WriteOut(IMyTextSurface surf = null, List<IMyTextSurface> l_surf = null, bool append = false, bool EchoOnFail = false, bool EndLine = true, params object[] things ) const
 ```
 This works similar to `Echo` it just writes to a text surface and/or a list of text surfaces. If those `EchoOnFail` is set, and no surfaces are provided it will `Echo()`
 
