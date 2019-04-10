@@ -1,4 +1,4 @@
-The environment allows for features to be accessed directly rather than by command.
+The environment allows for features to be accessed directly by the scripter rather than by command.
 
 Usually you would never want to use any of the functions not marked `const`. While they should be safe (they are what the environment uses internally as well), 
 there shouldnt be any reason to use them.
@@ -56,24 +56,8 @@ This returns a string that will be different every program execution. Exceptions
 ```c#
 RuntimeEnvironment.StatsString(int which = -1) const
 ```
-This returns a string containing details about the environment. Here is an example.
-```
-____ System ____
-UpdateFrequency:  10
-fast tick: 0 (0)
-a job every 20 serverticks
-time elapsed: .167s
-last runtime: .0000s
-max runtime : .0135s
-____ Jobs ____
-name      freq Act
---------------
-target      1    
-network  1000   -
-name       60    
-env        20   +
-```
-The sections of this information are made out of multiple sections, accessible via the `which` parameter:
+This returns a string containing details about the environment. The sections of this information are made out of multiple sections, accessible via the `which` parameter.
+ These strings are cached per run, so getting them multiple times per PB execution does not create additional load. They are only consturcted once per tick and only if requested.
 
 |`which`|return|
 |-|-|
@@ -82,13 +66,32 @@ The sections of this information are made out of multiple sections, accessible v
 |-1|All sections in order|
 |-2|A compact view (System and jobs side by side)|
 
-You see the `UpdateFrequency` the PB currently runs at.
-If this has a `+ 1` after it the block also has `UpdateFrequency.Once` to do the fast ticks.
-Fast tick is the number of ticks the Environment ran at Frequency 1 to finish the states of a job. The number in brackets after is the the maximum number of fast ticks the environment did.
+An example output of `StatsString(-2)`:
+```
+            Online
+   System    |     Jobs
+Freq      10 | name   freq act
+Tick   26480 | --------------
+fast     0/0 | target    1   
+Elapsed  167 | networ  600  -
+last RT    0 | name     60  +
+max RT     9 | env      20  -
 
-The jobs table goes as follows:
+```
+The **System** (`StatsString(0)`) info:
 
-|On screen|Meaning|
+||Meaning|
+|-|-|
+|`freq`|`UpdateFrequency` the PB currently runs at. If this has a `+ 1` after it the block also has `UpdateFrequency.Once` to do the fast ticks.|
+|`Tick`|Tick is the number of server ticks the PB has done this game session. This is not stored between world loads/recompiles.|
+|`fast`|number of ticks the Environment ran at Frequency 1 to finish the states of a job. The number in brackets after is the the maximum number of fast ticks the environment did.|
+|`Elapsed`|Time in ms since the last BP call|
+|`last RT`|last runtime|
+|`max RT`|max runtime over the last 1000 ticks|
+
+The **Job** (`StatsString(1)`) info:
+
+||Meaning|
 |-|-|
 |`name`|the name of the job|
 |`int`|the interval the job runs at|
