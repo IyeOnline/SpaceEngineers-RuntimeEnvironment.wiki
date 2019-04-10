@@ -70,13 +70,15 @@ An example output of `StatsString(-2)`:
 ```
             Online
    System    |     Jobs
-Freq      10 | name   freq act
-Tick   26480 | --------------
+Freq     100 | name   freq act
+Tick   13000 | ---------------
 fast     0/0 | target    1   
-Elapsed  167 | networ  600  -
-last RT    0 | name     60  +
-max RT     9 | env      20  -
-
+Elapsed 1667 | networ  600  -
+last RT    0 | name     60   
+max RT     4 | env      20   
+-------------------------------
+Last Events:
+Jobs: (network) took 4ms
 ```
 The **System** (`StatsString(0)`) info:
 
@@ -96,6 +98,11 @@ The **Job** (`StatsString(1)`) info:
 |`name`|the name of the job|
 |`int`|the interval the job runs at|
 |`Act`|*empty* means it is inactive <br> **+** means it still has states left in its statemachine <br>**-** means it has none|
+
+The **Events** (`StatsString(2)`) info:
+
+This lists up to 3 recent "events". An event currently is either a command that was encountered and actually parsed or jobs taking a causing runtime increase.
+
 
 ### Other helpers provided:
 The environment also provides other usefull functions:
