@@ -29,7 +29,7 @@ What this actually does is allow you to space the execution of your script over 
 
 A `yield return true;` is encounterd in your job it will be "paused" until the next tick. 
 
-A `yield return false;` will quit your job. Its not neccessary to end your function with this.
+A `yield break;` will quit your job. Its not neccessary to end your function with this.
 
 The end of the function body will also finish your job.
 
