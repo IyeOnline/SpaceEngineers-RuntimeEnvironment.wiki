@@ -7,6 +7,10 @@ There currently is no way to "offset" jobs to only run after another. I plan to 
 
 This is important to note, because it potentially means that you can hit ticks where all your jobs are in their heaviest tick.
 
+# Allocation & local variables
+
+Keep in mind that the job state machine will be `Dispose()`d once its done. As a result of this you should keep the local variables to a minimum. The [Do's and Dont's](https://github.com/malware-dev/MDK-SE/wiki/Do's-and-Don'ts) apply.
+
 # Execution order
 
 Jobs will be executed in the order they were added.

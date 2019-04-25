@@ -33,6 +33,8 @@ A `yield break;` will quit your job. Its not neccessary to end your function wit
 
 The end of the function body will also finish your job.
 
+See [a word on job's](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/wiki/A-word-on-jobs) for some tips/considerations on jobs.
+
 See [Malware's Guide](https://github.com/malware-dev/MDK-SE/wiki/Coroutines---Run-operations-over-multiple-ticks) for more details on state machines. Note that the actual execution is done by the Environment.
 
 ### Define a command function
@@ -69,7 +71,7 @@ var jobDict = new Dictionary<string, RuntimeEnvironment.Job>()
 This dictionary maps form your jobs name to a `Job` object.
 Its name can be any string, as long as it does not contain spaces and is not "*all*". Jobs are referenced by their name
 
-The arguments of the `Job.cotr` are as follows:
+The arguments of the `Job.ctor` are as follows:
 
 | Argument        | Default           | Meaning  |
 | ------------- |:-------------:| -----|
@@ -108,6 +110,7 @@ The numbers in brackets denote the fact that if there is no other job running at
 As a result the effective requeue time will be higher by the number of states. Note this throws off other jobs with higher frequencies. There are no guarantees given for timings > 9 in general.
 
 *Interval* is the environments current update interval. This is the fastest requeue time among all active jobs.
+
 #### create a dictionary of your commands
 ```c#
 var commandDict = new Dictionary<string, RuntimeEnvironment.Command>()
