@@ -21,16 +21,19 @@ public IEnumerator<bool> MyJobFunction()
 	Echo("-+-+-");
 	yield return true;
 	Echo("+-+-+");
-	yield return true;
 }
 ```
-Your job has to be a `Func<IEnumerator<bool>>`, so a function taking no arguments and returning an enumerator. This is an implementaion of a state machine.
+Your job has to be a `Func<IEnumerator<bool>>`, so a function taking no arguments and returning an `Enumerator` of `bool`. This is an implementaion of a state machine.
 
 What this actually does is allow you to space the execution of your script over multiple ticks.
-Everytime a `yield return true;` is encounterd in your job it will be paused until the next tick. There is no need to have more than one, but at least one is required. 
-Note that everything after the last `yield return true;` will not be executed.
 
-See [Malware's Guide](https://github.com/malware-dev/MDK-SE/wiki/Coroutines---Run-operations-over-multiple-ticks) for more details. Note that the actual execution is done by the Environment.
+A `yield return true;` is encounterd in your job it will be "paused" until the next tick. 
+
+A `yield return false;` will quit your job. Its not neccessary to end your function with this.
+
+The end of the function body will also finish your job.
+
+See [Malware's Guide](https://github.com/malware-dev/MDK-SE/wiki/Coroutines---Run-operations-over-multiple-ticks) for more details on state machines. Note that the actual execution is done by the Environment.
 
 ### Define a command function
 ```c#
