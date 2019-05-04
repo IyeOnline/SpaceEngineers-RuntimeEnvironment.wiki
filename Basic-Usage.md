@@ -14,6 +14,8 @@ Check the [Example](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironme
 RuntimeEnvironment Env;
 ```
 
+## Create Jobs
+
 ### Define a job function
 ```c#
 public IEnumerator<bool> MyJobFunction()
@@ -36,29 +38,6 @@ The end of the function body will also finish your job.
 See [a word on job's](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/wiki/A-word-on-jobs) for some tips/considerations on jobs.
 
 See [Malware's Guide](https://github.com/malware-dev/MDK-SE/wiki/Coroutines---Run-operations-over-multiple-ticks) for more details on state machines. Note that the actual execution is done by the Environment.
-
-### Define a command function
-```c#
-public bool MyCommandFunction(MyCommandLine commandline)
-{
-	Env.Echo("there were", commandline.ArgumentCount, "arguments");
-	foreach (var x in commandline.Items)
-	{ Env.Echo(x); }
-	return true;
-}
-```
-Your command has to be a `Func<MyCommandLine,bool>` so a function taking a `MyCommandLine` object and returning a truth value.
-
-The Environment will hand your command function an object that contains the already parsed arguments and switches. 
-See the the [member list of MyCommandLine](https://github.com/malware-dev/MDK-SE/wiki/VRage.Game.ModAPI.Ingame.Utilities.MyCommandLine). The parsing will already have happened in the environment.
-Note that the first entry will be the command you registered yourself. See below for how to do that.
-
-The return value of your command determines if any further active jobs should be processed after your command is executed. ```true``` means that further jobs will be processed.
-Usually executing further jobs is fine, unless your command has a huge load itself and you want to avoid causing a server warning.
-
-### Initialize your Environment
-This has to happen inside the `Program()` constructor. I will split it up for readability. Check the [Example](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/blob/master/Example/Program.cs) for details
-
 
 #### create  dictionary of your jobs
 ```c#
@@ -111,6 +90,28 @@ As a result the effective requeue time will be higher by the number of states. N
 
 *Interval* is the environments current update interval. This is the fastest requeue time among all active jobs.
 
+## Create a command
+
+### Define a command function
+```c#
+public bool MyCommandFunction(MyCommandLine commandline)
+{
+	Env.Echo("there were", commandline.ArgumentCount, "arguments");
+	foreach (var x in commandline.Items)
+	{ Env.Echo(x); }
+	return true;
+}
+```
+Your command has to be a `Func<MyCommandLine,bool>` so a function taking a `MyCommandLine` object and returning a truth value.
+
+The Environment will hand your command function an object that contains the already parsed arguments and switches. 
+See the the [member list of MyCommandLine](https://github.com/malware-dev/MDK-SE/wiki/VRage.Game.ModAPI.Ingame.Utilities.MyCommandLine). The parsing will already have happened in the environment.
+Note that the first entry will be the command you registered yourself. See below for how to do that.
+
+The return value of your command determines if any further active jobs should be processed after your command is executed. ```true``` means that further jobs will be processed.
+Usually executing further jobs is fine, unless your command has a huge load itself and you want to avoid causing a server warning.
+
+
 #### create a dictionary of your commands
 ```c#
 var commandDict = new Dictionary<string, RuntimeEnvironment.Command>()
@@ -125,7 +126,7 @@ var commandDict = new Dictionary<string, RuntimeEnvironment.Command>()
 ```
 This dictionary maps from a string, that represents the initial part of the command to an function. 
 Your command may not contain spaces for obvious reasons. 
-It also may not be any of the default commands: *toggle*, *frequency* and *run*
+It also may not be any of the default commands, which can be found [here](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/wiki/Default-Commands)
 
 | Argument        | Default           | Meaning  |
 | ------------- |:-------------:| -----|
@@ -134,7 +135,9 @@ It also may not be any of the default commands: *toggle*, *frequency* and *run*
 | `_UpdateType` | `UpdateType.Terminal`  | the update type your command will be run on. defaults to a user pressing the run button |
 
 
-#### initialize your Environment
+## Initialize your Environment
+This has to happen inside the `Program()` constructor. I have split it up for readability. Check the [Example](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/blob/master/Example/Program.cs) for a simple example file.
+
 ```c#
 Env = new RuntimeEnvironment(
 				_ThisProgram: this,
@@ -153,7 +156,8 @@ Finally all your information is handed to the Constructor of your Environment an
 |`_Commands`|`null`| OPTIONAL: The dictionary of commands you declared above. You dont need to decelare any commands|
 |`_EchoState` | `false` | determines whether the programmable block display its stats in the terminal every execution|
 |`_DisplayState` |`false` |determines whether the programmable block display its stats on its screen every execution|
-### How to call the environment in the main function
+
+## How to call the environment in the main function
 ```c#
 void Main(string args, UpdateType updateType)
 {
@@ -163,21 +167,3 @@ void Main(string args, UpdateType updateType)
 The last thing left to do is to make the Environment actually do anything when the programmable block is run. 
 To allow it to parse commands you need to forward the arguments `Main()` got. If you want to interact with the Environment, please do not define or pass it commands. 
 There are public member functions to do all of this. See the [Advanced Usage](https://github.com/IyeOnline/SpaceEngineers-RuntimeEnvironment/wiki/Advanced-Usage) wiki page for that
-
-
-# Remarks
-
-### Default commands
-There are some commands from the start, which hence you may not declare yourself:
-Insofar they expect text input, it has to be lowercase.
-
-|Command|Arguments|Effect|
-|-|-|-|
-|toggle||Allows you to toggle the state of a job or the entire environment
-||[on\|off]|This will set the entire enviroments state. Emtpy optional argument means switching the state|
-||all [on\|off]|This will toggle the activity of all jobs, as far as allowed.Emtpy optional argument means switching the state|
-||*jobname* [on\|off]|This will toggle the activity of a given job, as far as allowed. Emtpy optional argument means switching the state|
-|frequency||Allow you to change the frequency of a job|
-||[all] *Integer*|Sets the frequency of all jobs, as far as allowed. The "*all*" is optional|
-||*jobname* *Integer*|Sets the frequency of a given job, as far as allowed|
-|run|*jobname*|Runs the given job. If it has multiple states, they will still be spaced over multiple ticks. Works even if the environment is offline|

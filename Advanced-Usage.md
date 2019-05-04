@@ -3,7 +3,7 @@ The environment allows for features to be accessed directly by the scripter rath
 Usually you would never want to use any of the functions not marked `const`. While they should be safe (they are what the environment uses internally as well), 
 there shouldnt be any reason to use them.
 
-### Saving and Loading
+## Saving and Loading
 The SE Programmable Block allows you to save the state of your program. For more details, see [here](https://github.com/malware-dev/MDK-SE/wiki/The-Storage-String). The Runtime Environment does allow you to save parts of its state as well using this method:
 Saving is completely optional, its just a QoL feature for your script users.
 If you dont use it, everytime the game is loaded, the state and frequencies of your jobs will be reset to the value you originally declared them with.
@@ -29,7 +29,7 @@ Program()
 ```
 The environment does filter its information from the string. If you want to check if the load was successfull, check the return value of `bool LoadFromString(string)`.
 
-### Setting activity
+## Setting activity
 ```c#
 RuntimeEnvironment.SetActive(string name = "", int state = -1)
 ```
@@ -39,13 +39,16 @@ If `name` is empty, it will set the activity of the entire network.
 
 `state` is the target state. `0` means off, `1` means on `-1` toggles the state
 
-### Setting frequency
+## Setting frequency
 ```c#
 RuntimeEnvironment.SetInterval(int newinterval, string name = "")
 ```
 Allows you to set the interval of a job via its `name` or of all jobs, if its empty.
 
 
+## System Informtion as a string
+
+Most of the values displayed here are exposed, so if you want to use them, go that route. If you just want to display something however, there a couple of functions that give you information.
 ### Getting an activity marker
 ```c#
 RuntimeEnvironment.TickSymbol() const
@@ -61,24 +64,40 @@ This returns a string containing details about the environment. The sections of 
 
 |`which`|return|
 |-|-|
-|0| The System section|
-|1| The Jobs section|
+|0|The System information|
+|1|The Jobs information|
+|2|The Events information|
+|3|The Runtime information|
 |-1|All sections in order|
-|-2|A compact view (System and jobs side by side)|
+|-2|A compact view (System and jobs side by side) without runtime info|
+|-3|A compact view also containing with runtime info|
 
-An example output of `StatsString(-2)`:
+An example output of `StatsString(-3)`:
 ```
-            Online
+Environment: -------|---
+           Online
    System    |     Jobs
-Freq     100 | name   freq act
-Tick   13000 | ---------------
-fast     0/0 | target    1   
-Elapsed 1667 | networ  600  -
-last RT    0 | name     60   
-max RT     4 | env      20   
+Freq      10 | name   freq act
+Tick    2600 | ---------------
+fast     0/5 | target    1   
+Elapsed  166 | networ  600  -
+ max RT 12.5 | name     60  -
+ avg RT  0.4 | env      20  +
+last RT  0.1 | cleanu  100  +
 -------------------------------
 Last Events:
-Jobs: (network) took 4ms
+Command:"evaluate network"
+Command:"evaluate target"
+Command:"toggle env"
+-------------------------------
+Runtimes [ms]:
+job    | N | avg | tot | stages        
+target | 2 | 5.3 | 5.3 | 5.3          
+networ | 1 | 0.0 | 0.1 | 0.0 0.0 0.1  
+name   | 0 |  ?  |  ?  |  ?           
+env    | 0 |  ?  |  ?  |  ?           
+cleanu | 0 |  ?  |  ?  |  ?           
+
 ```
 The **System** (`StatsString(0)`) info:
 
@@ -95,18 +114,32 @@ The **Job** (`StatsString(1)`) info:
 
 ||Meaning|
 |-|-|
-|`name`|the name of the job|
-|`int`|the interval the job runs at|
+|`name`|The name of the job|
+|`int`|The interval the job runs at|
 |`Act`|*empty* means it is inactive <br> **+** means it still has states left in its statemachine <br>**-** means it has none|
 
 The **Events** (`StatsString(2)`) info:
 
-This lists up to 3 recent "events". An event currently is either a command that was encountered and actually parsed or jobs taking a causing runtime increase.
+This lists up to 3 recent "events". An event currently is either a command that was encountered and actually parsed or jobs causing a runtime increase.
+
+The **Runtime** (`StatsString(3)`) info:
+
+This shows the results of all runtime evaluations.
+
+||Meaning|
+|-|-|
+|`name`|The name of the job|
+|`N`|The number of times the job was evaluated.|
+|`avg`|The average, average runtime per state. I.e. averaged over each state and averaged over each evaluation. |
+|`tot`|The average, total runtime of the job. I.e. summed over each state and averaged over each evaluation. |
+|`states`|The average time a state took..|
+
+Times are in ms, a `?` denotes that no evaluation was done yet.
 
 
-### Other helpers provided:
+## Other helpers provided:
 The environment also provides other usefull functions:
-#### Writing to the terminal
+### Writing to the terminal
 ```c#
 RuntimeEnviroment.Echo( params object[] things) const
 ```
@@ -119,14 +152,14 @@ prints
 1 + 1.5 = 1.5 + 1
 ```
 
-#### Writing to a screen
+### Writing to a screen
 ```c#
 RuntimeEnviroment.WriteOut(IMyTextSurface surf = null, List<IMyTextSurface> l_surf = null, bool append = false, bool EchoOnFail = false, bool EndLine = true, params object[] things ) const
 ```
 This works similar to `Echo` it just writes to a text surface and/or a list of text surfaces. If those `EchoOnFail` is set, and no surfaces are provided it will `Echo()`
 
 
-#### Getting and transforming block lists
+### Getting and transforming block lists
 ```c#
 List<Treturn> RuntimeEnviroment.FetchAndConstruct<Tfind, Treturn>( Func<Tfind, Treturn> Constructor, Func<Tfind, bool> conditional = null) const
 				where Tfind : class, IMyTerminalBlock
