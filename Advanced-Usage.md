@@ -152,13 +152,6 @@ prints
 1 + 1.5 = 1.5 + 1
 ```
 
-### Writing to a screen
-```c#
-RuntimeEnviroment.WriteOut(IMyTextSurface surf = null, List<IMyTextSurface> l_surf = null, bool append = false, bool EchoOnFail = false, bool EndLine = true, params object[] things ) const
-```
-This works similar to `Echo` it just writes to a text surface and/or a list of text surfaces. If those `EchoOnFail` is set, and no surfaces are provided it will `Echo()`
-
-
 ### Getting and transforming block lists
 ```c#
 List<Treturn> RuntimeEnviroment.FetchAndConstruct<Tfind, Treturn>( Func<Tfind, Treturn> Constructor, Func<Tfind, bool> conditional = null) const
