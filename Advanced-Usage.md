@@ -31,7 +31,7 @@ The environment does filter its information from the string. If you want to chec
 
 ## Setting activity
 ```c#
-RuntimeEnvironment.SetActive(string name = "", int state = -1)
+RuntimeEnvironment.TrySetActive(string name = "", int state = -1)
 ```
 This allows you to set whether a job or the entire network is active.
 
@@ -41,7 +41,7 @@ If `name` is empty, it will set the activity of the entire network.
 
 ## Setting frequency
 ```c#
-RuntimeEnvironment.SetInterval(int newinterval, string name = "")
+RuntimeEnvironment.TrySetInterval(int newinterval, string name = "")
 ```
 Allows you to set the interval of a job via its `name` or of all jobs, if its empty.
 
